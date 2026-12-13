@@ -1,0 +1,129 @@
+{
+  "name": "Suprsonic - Google Maps Lead Enrichment & Email Verification",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        180,
+        260
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2",
+      "name": "Suprsonic Google Maps Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        260
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SUPRSONIC_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"query\":\"AI automation agency Austin TX\",\"mode\":\"serp\",\"vertical\":\"maps\"}"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Suprsonic Site Intel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        260
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/sites/intel",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SUPRSONIC_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"domain\":\"suprsonic.ai\"}"
+      }
+    },
+    {
+      "id": "4",
+      "name": "Suprsonic Email Verify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        260
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/emails/verify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SUPRSONIC_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"email\":\"support@suprsonic.ai\"}"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Google Maps Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suprsonic Google Maps Search": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Site Intel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suprsonic Site Intel": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Email Verify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
