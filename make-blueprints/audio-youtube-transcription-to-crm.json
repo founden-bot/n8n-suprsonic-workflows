@@ -1,0 +1,25 @@
+{
+  "name": "Suprsonic: Audio / YouTube Call Transcription with Speaker Diarization",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "mapper": {}
+    },
+    {
+      "id": 2,
+      "module": "suprsonic-qaz249:makeApiCall",
+      "version": 1,
+      "mapper": {
+        "url": "/v1/run/transcribe",
+        "method": "POST",
+        "body": "{\"audio_url\":\"{{1.audio_url}}\",\"language\":\"en\",\"speaker_labels\":true}"
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "suprsonic_app_invite": "https://www.make.com/en/hq/app-invitation/09711ee37f31ff7b8d8baa8d84638e6d"
+  }
+}

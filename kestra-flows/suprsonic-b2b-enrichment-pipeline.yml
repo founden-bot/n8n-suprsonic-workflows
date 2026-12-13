@@ -1,0 +1,35 @@
+id: suprsonic-b2b-enrichment-pipeline
+namespace: ai.suprsonic
+description: Enrich a company domain, inspect tech stack, and verify contact email via Suprsonic
+inputs:
+  - id: domain
+    type: STRING
+    defaults: "stripe.com"
+  - id: email
+    type: STRING
+    defaults: "support@suprsonic.ai"
+tasks:
+  - id: enrich_company
+    type: io.kestra.plugin.core.http.Request
+    uri: https://suprsonic.ai/v1/run/companies
+    method: POST
+    headers:
+      Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
+      Content-Type: application/json
+    body: '{"domain": "{{ inputs.domain }}"}'
+  - id: site_intel
+    type: io.kestra.plugin.core.http.Request
+    uri: https://suprsonic.ai/v1/run/site-intel
+    method: POST
+    headers:
+      Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
+      Content-Type: application/json
+    body: '{"domain": "{{ inputs.domain }}", "mode": "tech-stack"}'
+  - id: verify_email
+    type: io.kestra.plugin.core.http.Request
+    uri: https://suprsonic.ai/v1/run/email-verify
+    method: POST
+    headers:
+      Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
+      Content-Type: application/json
+    body: '{"email": "{{ inputs.email }}"}'

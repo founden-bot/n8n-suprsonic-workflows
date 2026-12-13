@@ -1,0 +1,6 @@
+{
+  "name": "suprsonic_web_search",
+  "description": "Search Google Web, News, Scholar, Shopping, or Maps via Suprsonic.",
+  "schema": "[{\"property\": \"query\", \"type\": \"string\", \"description\": \"Search query\", \"required\": true}, {\"property\": \"vertical\", \"type\": \"string\", \"description\": \"web|news|maps|scholar|shopping\", \"required\": false}]",
+  "func": "const res = await fetch('https://suprsonic.ai/v1/run/search', {\n  method: 'POST',\n  headers: { 'Authorization': 'Bearer ' + $vars.SUPRSONIC_API_KEY, 'Content-Type': 'application/json', 'User-Agent': 'flowise-suprsonic/0.1.0' },\n  body: JSON.stringify({ query: $query, vertical: $vertical })\n});\nreturn JSON.stringify(await res.json());"
+}

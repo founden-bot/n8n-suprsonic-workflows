@@ -1,0 +1,55 @@
+{
+  "name": "Suprsonic: Scheduled Deep Cited Research Report",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/run/research",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.SUPRSONIC_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"query\": \"={{ $json.topic }}\", \"depth\": \"standard\", \"max_sources\": 10}"
+      },
+      "id": "suprsonic-1",
+      "name": "Suprsonic research",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

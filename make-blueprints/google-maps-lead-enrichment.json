@@ -1,0 +1,49 @@
+{
+  "name": "Suprsonic: Google Maps Local Leads -> Company Enrich -> Email Verify",
+  "flow": [
+    {
+      "id": 1,
+      "module": "suprsonic-qaz249:search",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "query": "commercial HVAC contractors in Austin TX",
+        "mode": "serp",
+        "vertical": "maps",
+        "num_results": 20
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "mapper": {
+        "array": "{{1.data.places}}"
+      }
+    },
+    {
+      "id": 3,
+      "module": "suprsonic-qaz249:companies",
+      "version": 1,
+      "mapper": {
+        "domain": "{{2.website}}"
+      }
+    },
+    {
+      "id": 4,
+      "module": "suprsonic-qaz249:verifyEmail",
+      "version": 1,
+      "mapper": {
+        "email": "{{3.data.contact_email}}"
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3
+    },
+    "suprsonic_app_invite": "https://www.make.com/en/hq/app-invitation/09711ee37f31ff7b8d8baa8d84638e6d"
+  }
+}

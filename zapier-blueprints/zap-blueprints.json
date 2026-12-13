@@ -1,0 +1,41 @@
+{
+  "zapier_app_id": 251096,
+  "public_invite_url": "https://zapier.com/developer/public-invite/251096/1f7e6e2cc71cabf687160da20aff544d/",
+  "auth": "Bearer SUPRSONIC_API_KEY (verified via GET https://suprsonic.ai/v1/account)",
+  "blueprints": [
+    {
+      "name": "Inbound Lead Enrich & Email Verify",
+      "trigger": "HubSpot/Typeform New Contact",
+      "actions": [
+        "suprsonic.companies",
+        "suprsonic.verify_email"
+      ],
+      "output": "Update CRM / Slack"
+    },
+    {
+      "name": "Daily Google SERP & News Monitor",
+      "trigger": "Schedule by Zapier (Daily)",
+      "actions": [
+        "suprsonic.search"
+      ],
+      "output": "Slack Channel Message"
+    },
+    {
+      "name": "Competitor Pricing Page Markdown Digest",
+      "trigger": "Schedule by Zapier (Weekly)",
+      "actions": [
+        "suprsonic.scrape"
+      ],
+      "output": "Notion Page"
+    },
+    {
+      "name": "Google Sheets Prospect Email Finder",
+      "trigger": "Google Sheets New Row",
+      "actions": [
+        "suprsonic.emails",
+        "suprsonic.verify_email"
+      ],
+      "output": "Google Sheets Update Row"
+    }
+  ]
+}

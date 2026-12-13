@@ -1,0 +1,6 @@
+{
+  "name": "suprsonic_tts",
+  "description": "Generate speech audio from text via Suprsonic.",
+  "schema": "[{\"property\": \"text\", \"type\": \"string\", \"description\": \"Text to speak\", \"required\": true}]",
+  "func": "const res = await fetch('https://suprsonic.ai/v1/run/tts', {\n  method: 'POST',\n  headers: { 'Authorization': 'Bearer ' + $vars.SUPRSONIC_API_KEY, 'Content-Type': 'application/json', 'User-Agent': 'flowise-suprsonic/0.1.0' },\n  body: JSON.stringify({ text: $text })\n});\nreturn JSON.stringify(await res.json());"
+}

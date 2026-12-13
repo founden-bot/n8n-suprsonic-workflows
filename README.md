@@ -31,3 +31,26 @@ Production-ready, importable **n8n JSON workflow templates** powered by a single
 - **Growth Pack ($250 one-time):** 23,000 credits (+15% bonus) at [suprsonic.ai/plans?buy_pack=volume_250](https://suprsonic.ai/plans?buy_pack=volume_250)
 - **OpenAPI 3.1 Spec:** [suprsonic.ai/v1/openapi.json](https://suprsonic.ai/v1/openapi.json) | **Remote MCP:** `https://suprsonic.ai/mcp` | **llms.txt:** [suprsonic.ai/llms.txt](https://suprsonic.ai/llms.txt)
 
+
+
+## Cross-Platform Automation Connectors & Blueprints
+
+- **n8n Multimodal Templates:** [`multimodal-workflows/`](multimodal-workflows/) (transcription, TTS, AI images, deep research)
+- **Make.com Scenario Blueprints:** [`make-blueprints/`](make-blueprints/) (wired to [Make app `suprsonic-qaz249`](https://www.make.com/en/hq/app-invitation/09711ee37f31ff7b8d8baa8d84638e6d))
+- **Zapier Blueprints:** [`zapier-blueprints/`](zapier-blueprints/) (wired to [Zapier app `251096`](https://zapier.com/developer/public-invite/251096/1f7e6e2cc71cabf687160da20aff544d/))
+- **Pipedream Components:** [`pipedream-components/`](pipedream-components/) (`suprsonic.app.mjs` + 6 actions)
+- **Activepieces Community Piece:** [`activepieces-suprsonic/`](activepieces-suprsonic/) (`@suprsonic/piece-suprsonic`, 7 actions)
+- **FlowiseAI Custom Tools:** [`flowise-tools/`](flowise-tools/) (6 importable JSON tools)
+- **Kestra YAML Flows:** [`kestra-flows/`](kestra-flows/) (research+TTS & B2B enrichment)
+- **Windmill Scripts:** [`windmill-scripts/`](windmill-scripts/) (Python runnable toolkit)
+
+## Suprsonic API Key & Prepaid Stripe Credit Packs
+
+Start with **25 free credits (no card required)** at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=automation_hub&utm_campaign=integration).
+Failed calls bill **$0**, and prepaid one-time Stripe credit packs **never expire** (automatic invoice PDF included):
+
+- [**Pro Pack ($99)** -- 9,000 credits (+10% bonus)](https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=github&utm_medium=automation_hub&utm_campaign=integration)
+- [**Growth Pack ($250)** -- 23,000 credits (+15% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_250&utm_source=github&utm_medium=automation_hub&utm_campaign=integration)
+- [**Scale Pack ($1,000)** -- 96,000 credits (+20% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_1000&utm_source=github&utm_medium=automation_hub&utm_campaign=integration)
+- [**Builder Pack ($25)** -- 2,000 credits](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=github&utm_medium=automation_hub&utm_campaign=integration) | [**$50 Pack** -- 4,500 credits (+5% bonus)](https://suprsonic.ai/get-api-key?buy_pack=pro_50&utm_source=github&utm_medium=automation_hub&utm_campaign=integration)
+- [Prepaid $25-$2,500 dollar balances & all plans](https://suprsonic.ai/plans?utm_source=github&utm_medium=automation_hub&utm_campaign=integration) | [Hosted Remote MCP (`https://suprsonic.ai/v1/mcp`)](https://suprsonic.ai/mcp?utm_source=github&utm_medium=automation_hub&utm_campaign=integration)

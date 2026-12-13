@@ -1,0 +1,6 @@
+{
+  "name": "suprsonic_scrape_page",
+  "description": "Scrape any webpage into clean Markdown via Suprsonic.",
+  "schema": "[{\"property\": \"url\", \"type\": \"string\", \"description\": \"URL to scrape\", \"required\": true}, {\"property\": \"mode\", \"type\": \"string\", \"description\": \"fast|standard|thorough\", \"required\": false}]",
+  "func": "const res = await fetch('https://suprsonic.ai/v1/run/scrape', {\n  method: 'POST',\n  headers: { 'Authorization': 'Bearer ' + $vars.SUPRSONIC_API_KEY, 'Content-Type': 'application/json', 'User-Agent': 'flowise-suprsonic/0.1.0' },\n  body: JSON.stringify({ url: $url, mode: $mode })\n});\nreturn JSON.stringify(await res.json());"
+}

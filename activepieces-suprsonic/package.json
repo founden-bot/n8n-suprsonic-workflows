@@ -1,0 +1,7 @@
+{
+  "name": "@suprsonic/piece-suprsonic",
+  "version": "0.1.0",
+  "description": "Activepieces community piece for Suprsonic unified AI agent API (search, scrape, enrich, email verify, transcribe, TTS, images).",
+  "main": "src/index.ts",
+  "license": "MIT"
+}

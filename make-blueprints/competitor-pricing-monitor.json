@@ -1,0 +1,29 @@
+{
+  "name": "Suprsonic: Daily Competitor Pricing Scrape -> Diff Alert",
+  "flow": [
+    {
+      "id": 1,
+      "module": "suprsonic-qaz249:scrape",
+      "version": 1,
+      "mapper": {
+        "url": "https://competitor.example.com/pricing",
+        "mode": "standard",
+        "output": "markdown"
+      }
+    },
+    {
+      "id": 2,
+      "module": "suprsonic-qaz249:makeApiCall",
+      "version": 1,
+      "mapper": {
+        "url": "/v1/run/screenshot",
+        "method": "POST",
+        "body": "{\"url\":\"https://competitor.example.com/pricing\",\"full_page\":true}"
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "suprsonic_app_invite": "https://www.make.com/en/hq/app-invitation/09711ee37f31ff7b8d8baa8d84638e6d"
+  }
+}

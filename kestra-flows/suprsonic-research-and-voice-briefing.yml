@@ -1,0 +1,24 @@
+id: suprsonic-research-and-voice-briefing
+namespace: ai.suprsonic
+description: Daily cited web research -> MP3 voice briefing + AI cover image on one Suprsonic API key
+inputs:
+  - id: topic
+    type: STRING
+    defaults: "AI agent MCP ecosystem updates"
+tasks:
+  - id: research
+    type: io.kestra.plugin.core.http.Request
+    uri: https://suprsonic.ai/v1/run/research
+    method: POST
+    headers:
+      Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
+      Content-Type: application/json
+    body: '{"query": "{{ inputs.topic }}", "depth": "standard", "max_sources": 8}'
+  - id: tts_briefing
+    type: io.kestra.plugin.core.http.Request
+    uri: https://suprsonic.ai/v1/run/tts
+    method: POST
+    headers:
+      Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
+      Content-Type: application/json
+    body: '{"text": "{{ json(outputs.research.body).data.summary }}", "encoding": "mp3"}'

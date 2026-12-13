@@ -1,0 +1,6 @@
+{
+  "name": "suprsonic_verify_email",
+  "description": "Verify email deliverability and disposable status via Suprsonic.",
+  "schema": "[{\"property\": \"email\", \"type\": \"string\", \"description\": \"Email address\", \"required\": true}]",
+  "func": "const res = await fetch('https://suprsonic.ai/v1/run/email-verify', {\n  method: 'POST',\n  headers: { 'Authorization': 'Bearer ' + $vars.SUPRSONIC_API_KEY, 'Content-Type': 'application/json', 'User-Agent': 'flowise-suprsonic/0.1.0' },\n  body: JSON.stringify({ email: $email })\n});\nreturn JSON.stringify(await res.json());"
+}

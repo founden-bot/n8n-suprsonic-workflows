@@ -1,0 +1,6 @@
+{
+  "name": "suprsonic_transcribe",
+  "description": "Transcribe audio, video, or YouTube URLs via Suprsonic.",
+  "schema": "[{\"property\": \"audio_url\", \"type\": \"string\", \"description\": \"Audio/video URL\", \"required\": true}]",
+  "func": "const res = await fetch('https://suprsonic.ai/v1/run/transcribe', {\n  method: 'POST',\n  headers: { 'Authorization': 'Bearer ' + $vars.SUPRSONIC_API_KEY, 'Content-Type': 'application/json', 'User-Agent': 'flowise-suprsonic/0.1.0' },\n  body: JSON.stringify({ audio_url: $audio_url })\n});\nreturn JSON.stringify(await res.json());"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Suprsonic: News Search -> TTS Voice Briefing + AI Image Cover",
+  "flow": [
+    {
+      "id": 1,
+      "module": "suprsonic-qaz249:search",
+      "version": 1,
+      "mapper": {
+        "query": "AI voice agent launches",
+        "mode": "ai",
+        "vertical": "news",
+        "num_results": 5
+      }
+    },
+    {
+      "id": 2,
+      "module": "suprsonic-qaz249:makeApiCall",
+      "version": 1,
+      "mapper": {
+        "url": "/v1/run/tts",
+        "method": "POST",
+        "body": "{\"text\":\"{{1.data.answer}}\",\"encoding\":\"mp3\"}"
+      }
+    },
+    {
+      "id": 3,
+      "module": "suprsonic-qaz249:makeApiCall",
+      "version": 1,
+      "mapper": {
+        "url": "/v1/run/images",
+        "method": "POST",
+        "body": "{\"prompt\":\"Minimal editorial cover for daily AI voice agent briefing\",\"aspect_ratio\":\"16:9\"}"
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "suprsonic_app_invite": "https://www.make.com/en/hq/app-invitation/09711ee37f31ff7b8d8baa8d84638e6d"
+  }
+}
