@@ -1,0 +1,95 @@
+{
+  "name": "Suprsonic - Voice AI Caller Enrichment & TTS Briefing",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Inbound Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        180,
+        260
+      ],
+      "parameters": {
+        "path": "suprsonic-caller",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Suprsonic Company Lookup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        260
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/sites/intel",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SUPRSONIC_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"domain\":\"={{$json.body.domain || 'suprsonic.ai'}}\"}"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Suprsonic TTS Audio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        260
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/speech/synthesize",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.SUPRSONIC_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"text\":\"Caller enrichment complete. Ready to route.\",\"voice\":\"alloy\"}"
+      }
+    }
+  ],
+  "connections": {
+    "Inbound Webhook": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Company Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suprsonic Company Lookup": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic TTS Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
