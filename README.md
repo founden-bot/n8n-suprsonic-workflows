@@ -56,3 +56,14 @@ Failed calls bill **$0**, and prepaid one-time Stripe credit packs **never expir
 - [**Scale Pack ($1,000)** -- 96,000 credits (+20% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_1000&utm_source=github&utm_medium=automation_hub&utm_campaign=integration)
 - [**Builder Pack ($25)** -- 2,000 credits](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=github&utm_medium=automation_hub&utm_campaign=integration) | [**$50 Pack** -- 4,500 credits (+5% bonus)](https://suprsonic.ai/get-api-key?buy_pack=pro_50&utm_source=github&utm_medium=automation_hub&utm_campaign=integration)
 - [Prepaid $25-$2,500 dollar balances & all plans](https://suprsonic.ai/plans?utm_source=github&utm_medium=automation_hub&utm_campaign=integration) | [Hosted Remote MCP (`https://suprsonic.ai/v1/mcp`)](https://suprsonic.ai/mcp?utm_source=github&utm_medium=automation_hub&utm_campaign=integration)
+
+## Keyless Pay-Per-Call for Autonomous Agents (x402 & Stripe MPP)
+
+Prefer zero signup and zero API keys for autonomous agents? All 23 core Suprsonic capabilities (Google Search & Maps, JS web scrape, screenshots, B2B email/company enrichment, PDF/invoice extraction, TTS, transcription, images, background removal, and code execution) also accept instant per-call USDC payments at `$0.01-$0.09/call` over **x402 v2 (Base USDC, Coinbase CDP Bazaar)** and **Stripe MPP (Tempo USDC.e)** with settle-after-call protection (failed upstream calls are never settled):
+
+```bash
+npx mppx https://suprsonic.ai/api/pay/search -X POST -H "Content-Type: application/json" \
+  -d '{"query": "latest AI agent frameworks", "mode": "serp"}'
+```
+
+Docs & machine discovery: [suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call) | [OpenAPI](https://suprsonic.ai/openapi.json) | [.well-known/x402](https://suprsonic.ai/.well-known/x402) | [llms.txt](https://suprsonic.ai/llms.txt)
