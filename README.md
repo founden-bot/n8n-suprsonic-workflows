@@ -1,15 +1,16 @@
 # n8n Suprsonic Workflows
 
-Production-ready, importable **n8n JSON workflow templates** powered by a single `SUPRSONIC_API_KEY` (and compatible with the official [`n8n-nodes-suprsonic`](https://www.npmjs.com/package/n8n-nodes-suprsonic) community node or standard n8n HTTP Request nodes).
+Production-ready, importable **n8n JSON workflow templates** powered by a single `SUPRSONIC_API_KEY` (and compatible with the approved **n8n Verified Community Node** [`n8n-nodes-suprsonic`](https://www.npmjs.com/package/n8n-nodes-suprsonic) (n8n Cloud + self-hosted) or standard n8n HTTP Request nodes).
 
 ## Included Workflows (Import Directly in n8n)
 1. `workflows/01_maps_lead_enrichment_verify.json` - Google Maps discovery -> fast site scrape -> Site-Intel tech stack -> Email verification.
 2. `workflows/02_competitor_serp_monitor.json` - Scheduled Google SERP tracking + markdown page extraction + structured diff webhook.
 3. `workflows/03_voice_caller_enrichment.json` - Inbound webhook caller domain lookup -> company enrichment -> TTS spoken briefing.
-4. `workflows/04_ai_agent_mcp_tools.json` - n8n AI Agent node wired to Suprsonic remote MCP (`https://suprsonic.ai/mcp`).
+4. `workflows/04_ai_agent_mcp_tools.json` - n8n AI Agent node wired to Suprsonic remote MCP (`https://suprsonic.ai/v1/mcp`).
+5. `workflows/05_video_download_transcribe_subtitles.json` - YouTube/TikTok/Facebook video audio extraction (`/v1/video/download`) -> timed SRT subtitles & transcript (`/v1/audio/subtitle`).
 
 ## Quick Start
-1. Create a free API key (100 credits included) at [suprsonic.ai/app/api](https://suprsonic.ai/app/api).
+1. Create an API key (25 free credits on email verification, no card required; then [$9 Starter Pack for 500 non-expiring credits](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=n8n&utm_medium=workflows&utm_campaign=readme)) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=workflows&utm_campaign=readme).
 2. In n8n, create a Header Auth credential (`Authorization: Bearer YOUR_SUPRSONIC_API_KEY`).
 3. Import any JSON file from `workflows/` via **Workflows -> Import from File**.
 
