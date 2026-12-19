@@ -1,0 +1,56 @@
+{
+  "name": "Suprsonic: Video Download (MP3/MP4) + SRT Subtitles",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "suprsonic:makeApiCall",
+      "version": 1,
+      "mapper": {
+        "url": "/v1/video/download",
+        "method": "POST",
+        "body": "{\"url\":\"{{1.video_url}}\",\"format\":\"mp3\",\"quality\":\"720\"}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "suprsonic:makeApiCall",
+      "version": 1,
+      "mapper": {
+        "url": "/v1/audio/subtitle",
+        "method": "POST",
+        "body": "{\"audio_url\":\"{{2.body.data.download_url}}\",\"format\":\"srt\"}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true
+    }
+  }
+}
