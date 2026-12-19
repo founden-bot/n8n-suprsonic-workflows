@@ -1,0 +1,45 @@
+{
+  "name": "Suprsonic: Competitor Markdown + Screenshot Monitor",
+  "flow": [
+    {
+      "id": 1,
+      "module": "suprsonic:scrapeWebPage",
+      "version": 1,
+      "mapper": {
+        "url": "https://example.com/pricing",
+        "mode": "js",
+        "main_content_only": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "suprsonic:makeApiCall",
+      "version": 1,
+      "mapper": {
+        "url": "/v1/screenshot",
+        "method": "POST",
+        "body": "{\"url\":\"https://example.com/pricing\",\"full_page\":true,\"format\":\"png\"}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true
+    }
+  }
+}
