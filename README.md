@@ -39,7 +39,8 @@ Prices compared are each vendor's own published price on the plan named, at the 
 ## Cross-Platform Automation Connectors & Blueprints
 
 - **n8n Multimodal Templates:** [`multimodal-workflows/`](multimodal-workflows/) (transcription, TTS, AI images, deep research)
-- **Make.com Scenario Blueprints:** [`make-blueprints/`](make-blueprints/) (wired to [Make app `suprsonic-qaz249`](https://www.make.com/en/hq/app-invitation/09711ee37f31ff7b8d8baa8d84638e6d))
+- **Official Make.com App & 7 Scenario Blueprints:** [`make-blueprints/`](make-blueprints/) (official approved Make app live in every Make zone, including `03_video_download_srt_subtitles.json`, `04_google_maps_leads_enrich_verify.json`, and `05_competitor_pricing_screenshot_monitor.json`; 1-click downloads at [suprsonic.ai/integrations/make](https://suprsonic.ai/integrations/make))
+- **12 Official Apify Store Actors:** [suprsonic.ai/integrations/apify](https://suprsonic.ai/integrations/apify) (Video Downloader, Video & Audio Transcribers, Google Maps, SERP, AI Scraper, B2B Enricher, Phone Validator, PDF Extractor)
 - **Zapier Blueprints:** [`zapier-blueprints/`](zapier-blueprints/) (wired to [Zapier app `251096`](https://zapier.com/developer/public-invite/251096/1f7e6e2cc71cabf687160da20aff544d/))
 - **Pipedream Components:** [`pipedream-components/`](pipedream-components/) (`suprsonic.app.mjs` + 6 actions)
 - **Activepieces Community Piece:** [`activepieces-suprsonic/`](activepieces-suprsonic/) (`@suprsonic/piece-suprsonic`, 7 actions)
