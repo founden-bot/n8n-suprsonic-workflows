@@ -1,0 +1,68 @@
+{
+  "name": "Suprsonic: Google Maps Leads -> Enrich & Verify",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "suprsonic:makeApiCall",
+      "version": 1,
+      "mapper": {
+        "url": "/v1/google-maps",
+        "method": "POST",
+        "body": "{\"query\":\"{{1.query}}\",\"location\":\"{{1.location}}\",\"limit\":20}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "suprsonic:enrichCompany",
+      "version": 1,
+      "mapper": {
+        "domain": "{{2.body.data.places[].website}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "suprsonic:verifyEmail",
+      "version": 1,
+      "mapper": {
+        "email": "{{3.data.email}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true
+    }
+  }
+}
