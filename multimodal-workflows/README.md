@@ -1,6 +1,6 @@
 # n8n Multimodal Workflows for Suprsonic (Transcription, TTS, Images, Deep Research)
 
-Import any `.json` workflow in n8n (works with `n8n-nodes-suprsonic@0.1.2` or `SUPRSONIC_API_KEY`).
+Import any `.json` workflow in n8n (works with the `n8n-nodes-suprsonic` node or `SUPRSONIC_API_KEY`).
 
 ## Suprsonic API Key & Prepaid Stripe Credit Packs
 

@@ -38,7 +38,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"domain\":\"={{$json.body.domain || 'suprsonic.ai'}}\"}"
+        "jsonBody": "={{ JSON.stringify({ domain: $json.body.domain || 'suprsonic.ai' }) }}"
       }
     },
     {

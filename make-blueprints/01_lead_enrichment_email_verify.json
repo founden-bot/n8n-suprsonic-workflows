@@ -1,5 +1,5 @@
 {
-  "name": "Suprsonic: Google Maps Leads -> Enrich & Verify",
+  "name": "Suprsonic: Lead Enrichment & Email Verification",
   "flow": [
     {
       "id": 1,
@@ -14,12 +14,10 @@
     },
     {
       "id": 2,
-      "module": "suprsonic:makeApiCall",
+      "module": "suprsonic:enrichCompany",
       "version": 1,
       "mapper": {
-        "url": "/v1/google-maps",
-        "method": "POST",
-        "body": "{\"query\":\"{{1.query}}\",\"location\":\"{{1.location}}\",\"limit\":20}"
+        "domain": "{{1.domain}}"
       },
       "metadata": {
         "designer": {
@@ -30,10 +28,12 @@
     },
     {
       "id": 3,
-      "module": "suprsonic:enrichCompany",
+      "module": "suprsonic:findWorkEmail",
       "version": 1,
       "mapper": {
-        "domain": "{{2.body.data.places[].website}}"
+        "first_name": "{{1.first_name}}",
+        "last_name": "{{1.last_name}}",
+        "domain": "{{1.domain}}"
       },
       "metadata": {
         "designer": {
@@ -47,7 +47,7 @@
       "module": "suprsonic:verifyEmail",
       "version": 1,
       "mapper": {
-        "email": "{{3.data.email}}"
+        "email": "{{3.email}}"
       },
       "metadata": {
         "designer": {

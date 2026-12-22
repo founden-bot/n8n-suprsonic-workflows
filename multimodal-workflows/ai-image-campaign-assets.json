@@ -15,19 +15,22 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://suprsonic.ai/v1/run/images",
+        "url": "https://suprsonic.ai/v1/images/generate",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer {{ $env.SUPRSONIC_API_KEY }}"
+              "value": "=Bearer {{ $env.SUPRSONIC_API_KEY }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"prompt\": \"={{ $json.prompt }}\", \"aspect_ratio\": \"16:9\"}"
+        "jsonBody": "={{ JSON.stringify({ prompt: $json.prompt || 'A calm product photo of a ceramic mug on a desk, morning light', aspect_ratio: '16:9' }) }}",
+        "options": {
+          "timeout": 120000
+        }
       },
       "id": "suprsonic-1",
       "name": "Suprsonic images",

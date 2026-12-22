@@ -6,13 +6,13 @@ Ready-to-import Make.com scenario blueprints built for the **Official Approved S
 
 | Blueprint | What it automates | Endpoints |
 |---|---|---|
-| `03_video_download_srt_subtitles.json` | YouTube, TikTok & Reels Video Download (MP3/MP4) + Timed SRT Subtitles | `/v1/video/download`, `/v1/audio/subtitle` |
-| `04_google_maps_leads_enrich_verify.json` | Google Maps Local Business Scraper + Company & Work Email Verification | `/v1/google-maps`, `/v1/companies/find`, `/v1/emails/verify` |
-| `05_competitor_pricing_screenshot_monitor.json` | Scheduled Competitor Pricing Markdown + Full-Page Screenshot Monitor | `/v1/scrape`, `/v1/screenshot` |
-| `google-maps-lead-enrichment.json` | Google Maps Lead Enrichment Pipeline | `/v1/google-maps`, `/v1/companies/find` |
-| `competitor-pricing-monitor.json` | Competitor Pricing & Policy Change Monitor | `/v1/search`, `/v1/scrape` |
-| `audio-youtube-transcription-to-crm.json` | Audio / YouTube Transcription to CRM Notes | `/v1/audio/transcribe` |
-| `daily-voice-briefing-and-image.json` | Daily AI Voice Briefing (TTS) & Image Generation | `/v1/audio/tts`, `/v1/images/generate` |
+| `01_lead_enrichment_email_verify.json` | Company data, a work email and its deliverability for one lead | `/v1/companies/find`, `/v1/emails/find`, `/v1/emails/verify` |
+| `02_search_and_scrape_markdown.json` | Google search, then the top result as clean Markdown | `/v1/search`, `/v1/scrape` |
+| `03_video_download_srt_subtitles.json` | A YouTube, TikTok or Reels video as MP3 or MP4, with timed SRT subtitles | `/v1/video/download`, `/v1/subtitles/generate` |
+| `04_google_maps_leads_company_enrichment.json` | Local businesses from Google Maps, and the top one's company data | `/v1/search`, `/v1/companies/find` |
+| `05_competitor_pricing_screenshot_monitor.json` | A competitor's pricing page as Markdown and as a screenshot, on a schedule | `/v1/scrape`, `/v1/screenshots/capture` |
+
+In `03`, paste your API key into the two HTTP modules (Make's own "Make an API call" step stops waiting after 40 seconds, and a longer video takes more), and pick your Suprsonic connection in the last one.
 
 ## Quickstart
 

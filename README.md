@@ -6,8 +6,10 @@ Production-ready, importable **n8n JSON workflow templates** powered by a single
 1. `workflows/01_maps_lead_enrichment_verify.json` - Google Maps discovery -> fast site scrape -> Site-Intel tech stack -> Email verification.
 2. `workflows/02_competitor_serp_monitor.json` - Scheduled Google SERP tracking + markdown page extraction + structured diff webhook.
 3. `workflows/03_voice_caller_enrichment.json` - Inbound webhook caller domain lookup -> company enrichment -> TTS spoken briefing.
-4. `workflows/04_ai_agent_mcp_tools.json` - n8n AI Agent node wired to Suprsonic remote MCP (`https://suprsonic.ai/v1/mcp`).
-5. `workflows/05_video_download_transcribe_subtitles.json` - YouTube/TikTok/Facebook video audio extraction (`/v1/video/download`) -> timed SRT subtitles & transcript (`/v1/audio/subtitle`).
+4. `workflows/04_ai_agent_mcp_tools.json` - n8n AI Agent node wired to Suprsonic remote MCP (`https://suprsonic.ai/v1/mcp`, Streamable HTTP). Attach your chat model to the agent.
+5. `workflows/05_video_download_transcribe_subtitles.json` - YouTube/TikTok/Facebook video audio extraction (`/v1/video/download`, waits for long videos) -> timed SRT subtitles (`/v1/subtitles/generate`).
+
+With the [`n8n-nodes-suprsonic`](https://www.npmjs.com/package/n8n-nodes-suprsonic) node from version 0.2.0 on, one step downloads the video and puts the file on the item: [save a video to Google Drive](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-google-drive.json), or [every new video of a YouTube channel](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-google-drive.json).
 
 ## Quick Start
 1. Create an API key (25 free credits on email verification, no card required; then [$9 Starter Pack for 500 non-expiring credits](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=n8n&utm_medium=workflows&utm_campaign=readme)) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=workflows&utm_campaign=readme).
@@ -29,7 +31,7 @@ Production-ready, importable **n8n JSON workflow templates** powered by a single
 Prices compared are each vendor's own published price on the plan named, at the monthly volume that plan includes (read 8 Dec 2026); their larger plans cost less per 1,000. Suprsonic is not affiliated with or endorsed by the vendors named here; their names are trademarks of their owners.
 
 ### Prepaid Credit Packs (No Recurring Seat Fees, Credits Never Expire)
-- **Free Sandbox:** 100 free credits on signup at [suprsonic.ai/app/api](https://suprsonic.ai/app/api) (no card required)
+- **Free to start:** 25 free credits on signup at [suprsonic.ai/app/api](https://suprsonic.ai/app/api) (no card required)
 - **Pro Pack ($99 one-time):** 9,000 credits (+10% bonus) at [suprsonic.ai/plans?buy_pack=pro_99](https://suprsonic.ai/plans?buy_pack=pro_99)
 - **Growth Pack ($250 one-time):** 23,000 credits (+15% bonus) at [suprsonic.ai/plans?buy_pack=volume_250](https://suprsonic.ai/plans?buy_pack=volume_250)
 - **OpenAPI 3.1 Spec:** [suprsonic.ai/v1/openapi.json](https://suprsonic.ai/v1/openapi.json) | **Remote MCP:** `https://suprsonic.ai/mcp` | **llms.txt:** [suprsonic.ai/llms.txt](https://suprsonic.ai/llms.txt)
@@ -39,7 +41,7 @@ Prices compared are each vendor's own published price on the plan named, at the 
 ## Cross-Platform Automation Connectors & Blueprints
 
 - **n8n Multimodal Templates:** [`multimodal-workflows/`](multimodal-workflows/) (transcription, TTS, AI images, deep research)
-- **Official Make.com App & 7 Scenario Blueprints:** [`make-blueprints/`](make-blueprints/) (official approved Make app live in every Make zone, including `03_video_download_srt_subtitles.json`, `04_google_maps_leads_enrich_verify.json`, and `05_competitor_pricing_screenshot_monitor.json`; 1-click downloads at [suprsonic.ai/integrations/make](https://suprsonic.ai/integrations/make))
+- **Official Make.com App & 5 Scenario Blueprints:** [`make-blueprints/`](make-blueprints/) (official approved Make app live in every Make zone, including `03_video_download_srt_subtitles.json` and `04_google_maps_leads_company_enrichment.json`; 1-click downloads at [suprsonic.ai/integrations/make](https://suprsonic.ai/integrations/make))
 - **12 Official Apify Store Actors:** [suprsonic.ai/integrations/apify](https://suprsonic.ai/integrations/apify) (Video Downloader, Video & Audio Transcribers, Google Maps, SERP, AI Scraper, B2B Enricher, Phone Validator, PDF Extractor)
 - **Zapier Blueprints:** [`zapier-blueprints/`](zapier-blueprints/) (wired to [Zapier app `251096`](https://zapier.com/developer/public-invite/251096/1f7e6e2cc71cabf687160da20aff544d/))
 - **Pipedream Components:** [`pipedream-components/`](pipedream-components/) (`suprsonic.app.mjs` + 6 actions)
@@ -74,7 +76,7 @@ New media pay-per-call routes live alongside search/scrape: `POST https://suprso
 
 ## Official Make.com App, A2A v0.3 & Starter Pack
 
-- **Official Make.com App (Approved & Live):** Connect Suprsonic directly inside Make (`suprsonic-qaz249`, 6 native modules including universal API call across all 26 `/v1/*` routes). Setup guide: https://suprsonic.ai/integrations/make
+- **Official Make.com App (Approved & Live):** Connect Suprsonic directly inside Make (6 native modules including universal API call across all 26 `/v1/*` routes). Setup guide: https://suprsonic.ai/integrations/make
 - **A2A v0.3 Agent Card & JSON-RPC Endpoint:** Machine-readable agent card at `https://suprsonic.ai/.well-known/agent-card.json` and live A2A JSON-RPC endpoint at `https://suprsonic.ai/a2a` (Grade A conformance).
 - **Quickstart Pricing:** Start free with 25 credits at https://suprsonic.ai/get-api-key, grab a $9 Starter Pack (500 non-expiring credits) at https://suprsonic.ai/app/api?buy_pack=starter_500, or call all 26 endpoints keyless over x402 / Stripe MPP at https://suprsonic.ai/pay-per-call.
 

@@ -15,19 +15,22 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://suprsonic.ai/v1/run/transcribe",
+        "url": "https://suprsonic.ai/v1/audio/transcribe",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer {{ $env.SUPRSONIC_API_KEY }}"
+              "value": "=Bearer {{ $env.SUPRSONIC_API_KEY }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"audio_url\": \"={{ $json.audio_url }}\", \"speaker_labels\": true}"
+        "jsonBody": "={{ JSON.stringify({ audio_url: $json.audio_url || 'https://www.youtube.com/watch?v=jNQXAC9IVRw', speaker_labels: true }) }}",
+        "options": {
+          "timeout": 120000
+        }
       },
       "id": "suprsonic-1",
       "name": "Suprsonic transcribe",

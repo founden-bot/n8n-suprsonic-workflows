@@ -15,19 +15,22 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://suprsonic.ai/v1/run/tts",
+        "url": "https://suprsonic.ai/v1/speech/synthesize",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer {{ $env.SUPRSONIC_API_KEY }}"
+              "value": "=Bearer {{ $env.SUPRSONIC_API_KEY }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"text\": \"={{ $json.briefing_text }}\", \"encoding\": \"mp3\"}"
+        "jsonBody": "={{ JSON.stringify({ text: $json.briefing_text || 'Good morning. Here is your briefing for today.', encoding: 'mp3' }) }}",
+        "options": {
+          "timeout": 120000
+        }
       },
       "id": "suprsonic-1",
       "name": "Suprsonic tts",

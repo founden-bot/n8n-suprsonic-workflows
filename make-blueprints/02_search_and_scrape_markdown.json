@@ -1,0 +1,45 @@
+{
+  "name": "Suprsonic: Google Search -> Clean Markdown Scrape",
+  "flow": [
+    {
+      "id": 1,
+      "module": "suprsonic:searchWeb",
+      "version": 1,
+      "mapper": {
+        "query": "AI agent API pricing 2026",
+        "mode": "serp",
+        "num_results": 5
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "suprsonic:scrapePage",
+      "version": 1,
+      "mapper": {
+        "url": "{{1.organic_results[1].url}}",
+        "mode": "fast",
+        "main_content_only": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true
+    }
+  }
+}

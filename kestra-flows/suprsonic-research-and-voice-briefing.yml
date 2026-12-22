@@ -8,7 +8,7 @@ inputs:
 tasks:
   - id: research
     type: io.kestra.plugin.core.http.Request
-    uri: https://suprsonic.ai/v1/run/research
+    uri: https://suprsonic.ai/v1/research
     method: POST
     headers:
       Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
@@ -16,7 +16,7 @@ tasks:
     body: '{"query": "{{ inputs.topic }}", "depth": "standard", "max_sources": 8}'
   - id: tts_briefing
     type: io.kestra.plugin.core.http.Request
-    uri: https://suprsonic.ai/v1/run/tts
+    uri: https://suprsonic.ai/v1/speech/synthesize
     method: POST
     headers:
       Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"

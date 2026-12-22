@@ -7,10 +7,21 @@ export const suprsonicAuth = PieceAuth.SecretText({
   required: true,
 });
 
+// Each capability's own path, as suprsonic.ai/v1/openapi.json lists it.
+const PATHS: Record<string, string> = {
+  "companies": "/v1/companies/find",
+  "email-verify": "/v1/emails/verify",
+  "images": "/v1/images/generate",
+  "scrape": "/v1/scrape",
+  "search": "/v1/search",
+  "transcribe": "/v1/audio/transcribe",
+  "tts": "/v1/speech/synthesize",
+};
+
 async function runSuprsonic(apiKey: string, capability: string, body: Record<string, unknown>) {
   const res = await httpClient.sendRequest({
     method: HttpMethod.POST,
-    url: `https://suprsonic.ai/v1/run/${capability}`,
+    url: `https://suprsonic.ai${PATHS[capability]}`,
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", "User-Agent": "activepieces-suprsonic/0.1.0" },
     body,
   });

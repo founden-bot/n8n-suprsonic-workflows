@@ -9,7 +9,7 @@ API_KEY = os.environ.get("SUPRSONIC_API_KEY", "").strip()
 BASE_URL = os.environ.get("SUPRSONIC_BASE_URL", "https://suprsonic.ai").rstrip("/")
 
 if not API_KEY:
-    print("Set SUPRSONIC_API_KEY first (100 free credits at https://suprsonic.ai/app/api).", file=sys.stderr)
+    print("Set SUPRSONIC_API_KEY first (25 free credits at https://suprsonic.ai/app/api).", file=sys.stderr)
     sys.exit(1)
 
 def call(path: str, payload: dict) -> dict:

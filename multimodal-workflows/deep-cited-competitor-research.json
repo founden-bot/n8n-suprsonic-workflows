@@ -15,19 +15,22 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://suprsonic.ai/v1/run/research",
+        "url": "https://suprsonic.ai/v1/research",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer {{ $env.SUPRSONIC_API_KEY }}"
+              "value": "=Bearer {{ $env.SUPRSONIC_API_KEY }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"query\": \"={{ $json.topic }}\", \"depth\": \"standard\", \"max_sources\": 10}"
+        "jsonBody": "={{ JSON.stringify({ query: $json.topic || 'n8n alternatives for small teams', depth: 'standard' }) }}",
+        "options": {
+          "timeout": 120000
+        }
       },
       "id": "suprsonic-1",
       "name": "Suprsonic research",

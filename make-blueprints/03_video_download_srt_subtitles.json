@@ -14,12 +14,38 @@
     },
     {
       "id": 2,
-      "module": "suprsonic:makeApiCall",
-      "version": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
       "mapper": {
-        "url": "/v1/video/download",
-        "method": "POST",
-        "body": "{\"url\":\"{{1.video_url}}\",\"format\":\"mp3\",\"quality\":\"720\"}"
+        "url": "https://suprsonic.ai/v1/video/download",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer YOUR_SUPRSONIC_API_KEY"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"url\":\"{{1.video_url}}\",\"format\":\"mp3\",\"quality\":\"720\"}",
+        "parseResponse": true,
+        "timeout": "120",
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "followAllRedirects": false,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "authUser": "",
+        "authPass": "",
+        "ca": ""
       },
       "metadata": {
         "designer": {
@@ -30,16 +56,70 @@
     },
     {
       "id": 3,
-      "module": "suprsonic:makeApiCall",
-      "version": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
       "mapper": {
-        "url": "/v1/audio/subtitle",
-        "method": "POST",
-        "body": "{\"audio_url\":\"{{2.body.data.download_url}}\",\"format\":\"srt\"}"
+        "url": "https://suprsonic.ai/v1/video/download",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer YOUR_SUPRSONIC_API_KEY"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"job_id\":\"{{2.data.data.job_id}}\"}",
+        "parseResponse": true,
+        "timeout": "120",
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "followAllRedirects": false,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "authUser": "",
+        "authPass": "",
+        "ca": ""
       },
       "metadata": {
         "designer": {
           "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "suprsonic:makeApiCall",
+      "version": 1,
+      "filter": {
+        "name": "The file is ready",
+        "conditions": [
+          [
+            {
+              "a": "{{3.data.data.status}}",
+              "o": "text:equal",
+              "b": "done"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "url": "/v1/subtitles/generate",
+        "method": "POST",
+        "body": "{\"audio_url\":\"{{3.data.data.download_url}}\",\"format\":\"srt\"}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
           "y": 0
         }
       }

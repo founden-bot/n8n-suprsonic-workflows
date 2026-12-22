@@ -11,7 +11,7 @@ inputs:
 tasks:
   - id: enrich_company
     type: io.kestra.plugin.core.http.Request
-    uri: https://suprsonic.ai/v1/run/companies
+    uri: https://suprsonic.ai/v1/companies/find
     method: POST
     headers:
       Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
@@ -19,7 +19,7 @@ tasks:
     body: '{"domain": "{{ inputs.domain }}"}'
   - id: site_intel
     type: io.kestra.plugin.core.http.Request
-    uri: https://suprsonic.ai/v1/run/site-intel
+    uri: https://suprsonic.ai/v1/sites/intel
     method: POST
     headers:
       Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
@@ -27,7 +27,7 @@ tasks:
     body: '{"domain": "{{ inputs.domain }}", "mode": "tech-stack"}'
   - id: verify_email
     type: io.kestra.plugin.core.http.Request
-    uri: https://suprsonic.ai/v1/run/email-verify
+    uri: https://suprsonic.ai/v1/emails/verify
     method: POST
     headers:
       Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
