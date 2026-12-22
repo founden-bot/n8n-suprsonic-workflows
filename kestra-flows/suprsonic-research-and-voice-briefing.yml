@@ -1,6 +1,6 @@
 id: suprsonic-research-and-voice-briefing
 namespace: ai.suprsonic
-description: Daily cited web research -> MP3 voice briefing + AI cover image on one Suprsonic API key
+description: Cited web research, then its summary as an MP3 voice briefing, on one Suprsonic API key
 inputs:
   - id: topic
     type: STRING
@@ -21,4 +21,4 @@ tasks:
     headers:
       Authorization: "Bearer {{ secret('SUPRSONIC_API_KEY') }}"
       Content-Type: application/json
-    body: '{"text": "{{ json(outputs.research.body).data.summary }}", "encoding": "mp3"}'
+    body: '{{ {"text": fromJson(outputs.research.body).data.report.summary, "encoding": "mp3"} | toJson }}'
