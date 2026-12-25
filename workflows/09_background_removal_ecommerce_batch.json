@@ -1,0 +1,47 @@
+{
+  "name": "Suprsonic: E-Commerce Product Image Background Removal Batch",
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Suprsonic Remove Background",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "resource": "media",
+        "operation": "bgRemove",
+        "imageUrl": "={{ $json.image_url || 'https://example.com/product.jpg' }}",
+        "size": "auto",
+        "format": "png"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Remove Background",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "suprsonicGuide": "https://suprsonic.ai/background-remover"
+  }
+}
