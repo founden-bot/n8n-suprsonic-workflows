@@ -1,0 +1,123 @@
+{
+  "name": "Suprsonic: Frame-Accurate Video Clip Cutter + SRT Subtitles",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Cut Video Clip + Generate SRT Subtitles",
+        "formDescription": "Cut a frame-accurate H.264 MP4 highlight (up to 180s) from any YouTube, TikTok, Instagram Reels, Facebook, or X video link and generate timed SRT subtitles.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Video URL",
+              "placeholder": "https://www.youtube.com/watch?v=...",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Start Seconds",
+              "fieldType": "number",
+              "placeholder": "15",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "End Seconds",
+              "fieldType": "number",
+              "placeholder": "45",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "clip-0001-4000-8000-000000000001",
+      "name": "Clip Request Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "suprsonic-clip-subtitles-form"
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "video-download",
+        "videoDownloadUrl": "={{ $json['Video URL'] }}",
+        "videoDownloadFormat": "mp4",
+        "videoDownloadQuality": "720",
+        "includeFile": true,
+        "downloadOptions": {
+          "start_seconds": "={{ Number($json['Start Seconds']) }}",
+          "end_seconds": "={{ Number($json['End Seconds']) }}",
+          "maxWait": 240
+        }
+      },
+      "id": "clip-0002-4000-8000-000000000002",
+      "name": "Suprsonic: Cut Video Clip",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        280,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "subtitle",
+        "subtitleAudioUrl": "={{ $json['Video URL'] }}",
+        "subtitleOptions": {
+          "format": "srt"
+        }
+      },
+      "id": "clip-0003-4000-8000-000000000003",
+      "name": "Suprsonic: Generate SRT Subtitles",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        280,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Cut Exact Video Clips + SRT Subtitles (n8n-nodes-suprsonic >= 0.3.2)\n\n1. Pick your **Suprsonic API** credential on both nodes (25 free credits at suprsonic.ai/get-api-key; 3 credits for up to 50 clips from one video per day + 2 credits per 10 min of speech subtitles).\n2. Submit any YouTube, TikTok, Instagram Reels, Facebook, or X link with start/end seconds.\n3. Route the binary MP4 clip and SRT text to Google Drive, S3, Slack, or your publishing pipeline.",
+        "height": 260,
+        "width": 460
+      },
+      "id": "clip-0004-4000-8000-000000000004",
+      "name": "How to use this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -340
+      ]
+    }
+  ],
+  "connections": {
+    "Clip Request Form": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic: Cut Video Clip",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Suprsonic: Generate SRT Subtitles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

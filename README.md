@@ -8,6 +8,8 @@ Production-ready, importable **n8n JSON workflow templates** powered by a single
 3. `workflows/03_voice_caller_enrichment.json` - Inbound webhook caller domain lookup -> company enrichment -> TTS spoken briefing.
 4. `workflows/04_ai_agent_mcp_tools.json` - n8n AI Agent node wired to Suprsonic remote MCP (`https://suprsonic.ai/v1/mcp`, Streamable HTTP). Attach your chat model to the agent.
 5. `workflows/05_video_download_transcribe_subtitles.json` - YouTube/TikTok/Facebook video audio extraction (`/v1/video/download`, waits for long videos) -> timed SRT subtitles (`/v1/subtitles/generate`).
+6. `workflows/06_video_ad_creative_breakdown.json` - Competitor TikTok/Instagram Reels/YouTube/Facebook video ad URL -> structured hook, script, CTA, pacing & scene-by-scene storyboard (`n8n-nodes-suprsonic` 0.3.2 `Break Down Video Ad`).
+7. `workflows/07_video_clip_cutter_and_subtitles.json` - Frame-accurate MP4 video clip cutting (`start_seconds`/`end_seconds`, up to 180s) + timed SRT subtitles in parallel (`n8n-nodes-suprsonic` 0.3.2).
 
 With the [`n8n-nodes-suprsonic`](https://www.npmjs.com/package/n8n-nodes-suprsonic) node from version 0.2.0 on, one step downloads the video and puts the file on the item: [save a video to Google Drive](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-google-drive.json), or [every new video of a YouTube channel](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-google-drive.json).
 
@@ -34,7 +36,7 @@ Prices compared are each vendor's own published price on the plan named, at the 
 - **Free to start:** 25 free credits on signup at [suprsonic.ai/app/api](https://suprsonic.ai/app/api) (no card required)
 - **Pro Pack ($99 one-time):** 9,000 credits (+10% bonus) at [suprsonic.ai/plans?buy_pack=pro_99](https://suprsonic.ai/plans?buy_pack=pro_99)
 - **Growth Pack ($250 one-time):** 23,000 credits (+15% bonus) at [suprsonic.ai/plans?buy_pack=volume_250](https://suprsonic.ai/plans?buy_pack=volume_250)
-- **OpenAPI 3.1 Spec:** [suprsonic.ai/v1/openapi.json](https://suprsonic.ai/v1/openapi.json) | **Remote MCP:** `https://suprsonic.ai/mcp` | **llms.txt:** [suprsonic.ai/llms.txt](https://suprsonic.ai/llms.txt)
+- **OpenAPI 3.1 Spec:** [suprsonic.ai/v1/openapi.json](https://suprsonic.ai/v1/openapi.json) | **Remote MCP:** `https://suprsonic.ai/v1/mcp` | **llms.txt:** [suprsonic.ai/llms.txt](https://suprsonic.ai/llms.txt)
 
 
 
@@ -42,7 +44,9 @@ Prices compared are each vendor's own published price on the plan named, at the 
 
 - **n8n Multimodal Templates:** [`multimodal-workflows/`](multimodal-workflows/) (transcription, TTS, AI images, deep research)
 - **Official Make.com App & 5 Scenario Blueprints:** [`make-blueprints/`](make-blueprints/) (official approved Make app live in every Make zone, including `03_video_download_srt_subtitles.json` and `04_google_maps_leads_company_enrichment.json`; 1-click downloads at [suprsonic.ai/integrations/make](https://suprsonic.ai/integrations/make))
-- **12 Official Apify Store Actors:** [suprsonic.ai/integrations/apify](https://suprsonic.ai/integrations/apify) (Video Downloader, Video & Audio Transcribers, Google Maps, SERP, AI Scraper, B2B Enricher, Phone Validator, PDF Extractor)
+- **Keyless Pay-Per-Call (x402 USDC & Stripe MPP):** [suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call) (28 live endpoints from $0.01 to $0.18/call with no account or API key)
+- **6 Official Agent Skills (Claude Code, Cursor & Codex):** [`founden-bot/suprsonic-skills`](https://github.com/founden-bot/suprsonic-skills)
+- **Free Interactive Video Tools:** [Video Clipper](https://suprsonic.ai/video-clipper), [SRT/VTT Subtitle Generator](https://suprsonic.ai/subtitle-generator), [Video to Frames](https://suprsonic.ai/video-to-frames), [Ad Creative Breakdown](https://suprsonic.ai/ad-breakdown), [Facebook Video Downloader](https://suprsonic.ai/facebook-video-downloader)
 - **Zapier Blueprints:** [`zapier-blueprints/`](zapier-blueprints/) (wired to [Zapier app `251096`](https://zapier.com/developer/public-invite/251096/1f7e6e2cc71cabf687160da20aff544d/))
 - **Pipedream Components:** [`pipedream-components/`](pipedream-components/) (`suprsonic.app.mjs` + 6 actions)
 - **Activepieces Community Piece:** [`activepieces-suprsonic/`](activepieces-suprsonic/) (`@suprsonic/piece-suprsonic`, 7 actions)

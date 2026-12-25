@@ -1,0 +1,89 @@
+{
+  "name": "Suprsonic: Competitor Video Ad Creative Breakdown (TikTok / Reels / YouTube)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Break Down a Video Ad",
+        "formDescription": "Paste any public TikTok, Instagram Reels, YouTube, or Facebook video ad URL to extract its hook, script, CTA, pacing, and scene-by-scene storyboard.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Ad Video URL",
+              "placeholder": "https://www.tiktok.com/@brand/video/...",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Product or Angle Context",
+              "placeholder": "e.g. DTC skincare UGC ad targeting Gen Z",
+              "requiredField": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ad-0001-4000-8000-000000000001",
+      "name": "Ad URL Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "suprsonic-ad-breakdown-form"
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "ad-breakdown",
+        "adBreakdownUrl": "={{ $json['Ad Video URL'] }}",
+        "adBreakdownOptions": {
+          "context": "={{ $json['Product or Angle Context'] || '' }}",
+          "frames": 12
+        }
+      },
+      "id": "ad-0002-4000-8000-000000000002",
+      "name": "Suprsonic: Break Down Video Ad",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Video Ad Creative Breakdown (n8n-nodes-suprsonic >= 0.3.2)\n\n1. Install the Verified Community Node `n8n-nodes-suprsonic` (0.3.2+) and pick your **Suprsonic API** credential (25 free credits at suprsonic.ai/get-api-key; 8 credits per ad breakdown).\n2. Submit any public TikTok, Instagram Reels, YouTube, or Facebook ad link.\n3. Connect the output to Notion, Airtable, Google Sheets, or Slack to log hook type, spoken script, pacing, CTA, and scene storyboard.",
+        "height": 260,
+        "width": 460
+      },
+      "id": "ad-0003-4000-8000-000000000003",
+      "name": "How to use this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -300
+      ]
+    }
+  ],
+  "connections": {
+    "Ad URL Form": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic: Break Down Video Ad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
