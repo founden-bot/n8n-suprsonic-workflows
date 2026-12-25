@@ -1,0 +1,68 @@
+{
+  "name": "Suprsonic: Invoice PDF OCR to Google Sheets / Webhook",
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Suprsonic Parse Invoice",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "resource": "documents",
+        "operation": "invoiceParse",
+        "documentUrl": "={{ $json.document_url || 'https://example.com/invoice.pdf' }}"
+      }
+    },
+    {
+      "name": "Flatten Line Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const d = $input.first().json.data || {}; return (d.line_items || []).map(item => ({ json: { invoice_number: d.invoice_number, supplier: d.supplier_name, date: d.date, currency: d.currency, total: d.total_amount, ...item } }));"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Parse Invoice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suprsonic Parse Invoice": {
+      "main": [
+        [
+          {
+            "node": "Flatten Line Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "suprsonicGuide": "https://suprsonic.ai/invoice-parser"
+  }
+}
