@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Suprsonic Automation Workflow Templates (n8n, Make, Zapier, Activepieces, Flowise)",
+  "description": "Ready-to-import workflow templates for n8n, Make, Zapier, Activepieces, Flowise, Pipedream, Kestra, and Windmill powered by Suprsonic's 29-tool API.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "node_modules"
+  ],
+  "rules": [
+    "Use verified community node `n8n-nodes-suprsonic` or HTTP Header Auth (`Authorization: Bearer omk_...`) against `https://suprsonic.ai/v1/*`.",
+    "Try capabilities with zero login at https://suprsonic.ai/playground. Start with 25 free credits (no card) at https://suprsonic.ai/get-api-key. Failed calls cost $0."
+  ]
+}
