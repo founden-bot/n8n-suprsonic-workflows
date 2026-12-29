@@ -1,0 +1,94 @@
+{
+  "id": "ytSuprsonicNode1",
+  "name": "YouTube video to a file, with the Suprsonic node (n8n Cloud and self-hosted)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "start",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "link",
+              "name": "link",
+              "value": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "which",
+      "name": "Which video",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "video-download",
+        "videoDownloadUrl": "={{ $json.link }}",
+        "videoDownloadFormat": "mp4",
+        "videoDownloadQuality": "720",
+        "includeFile": true,
+        "downloadOptions": {
+          "maxWait": 240
+        }
+      },
+      "id": "youtube-node-download",
+      "name": "Download the video",
+      "type": "n8n-nodes-suprsonic.suprsonic",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ],
+      "credentials": {
+        "suprsonicApi": {
+          "id": "suprsonicNode001",
+          "name": "Suprsonic API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Which video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which video": {
+      "main": [
+        [
+          {
+            "node": "Download the video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

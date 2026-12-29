@@ -6,7 +6,8 @@ python3 - "$here/.run/credentials.json" <<'PY'
 import json, os, sys
 key, token = os.environ.get("SUPRSONIC_API_KEY", ""), "choose-a-password"
 one = lambda id, name, value: {"id": id, "name": name, "type": "httpHeaderAuth", "data": {"name": "Authorization", "value": f"Bearer {value}"}}
-json.dump([one("suprsonicKey0001", "Suprsonic API key", key), one("ownServerToken01", "yt-dlp-api token", token)], open(sys.argv[1], "w"))
+json.dump([one("suprsonicKey0001", "Suprsonic API key", key), one("ownServerToken01", "yt-dlp-api token", token),
+           {"id": "suprsonicNode001", "name": "Suprsonic API", "type": "suprsonicApi", "data": {"apiKey": key}}], open(sys.argv[1], "w"))
 PY
 id=$(python3 -c "import json, sys; print(json.load(open(sys.argv[1]))['id'])" "$here/$1")
 # A first start, as a person would, makes n8n's own encryption key. Then its command line imports and runs.
@@ -14,6 +15,8 @@ docker volume rm -f n8n-home > /dev/null; docker rm -f n8n > /dev/null 2>&1 || t
 docker run -d --name n8n -p 5678:5678 -v n8n-home:/home/node/.n8n "$2" > /dev/null
 for _ in $(seq 90); do curl -fs http://localhost:5678/healthz/readiness > /dev/null && break; sleep 1; done
 docker rm -f n8n > /dev/null
+# The Suprsonic node, put where n8n keeps the community nodes installed from its own screen.
+docker run --rm -v n8n-home:/home/node/.n8n --entrypoint sh "$2" -c "mkdir -p /home/node/.n8n/nodes && cd /home/node/.n8n/nodes && npm install --silent --no-audit --no-fund --ignore-scripts --legacy-peer-deps n8n-nodes-suprsonic@${NODE_VERSION:-0.3.3}" || echo "the node did not install"
 docker run --rm --network youtube -v "$here:/w:ro" -v n8n-home:/home/node/.n8n -e NODES_EXCLUDE='[]' --entrypoint sh "$2" -c "
   n8n import:credentials --input=/w/.run/credentials.json && n8n import:workflow --input=/w/$1 && n8n execute --id=$id --rawOutput" > "$here/.run/out.txt" 2>&1 || true
 rm -f "$here/.run/credentials.json"

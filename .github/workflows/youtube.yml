@@ -1,4 +1,4 @@
-name: YouTube in n8n, three ways
+name: YouTube in n8n, four ways
 
 # By hand. Each workflow of youtube/ in a fresh n8n of today, on a cloud machine.
 
@@ -20,6 +20,8 @@ jobs:
           docker network create youtube
           docker build -q -t n8n-with-yt-dlp youtube
           docker run --rm --entrypoint sh n8n-with-yt-dlp -c 'echo "n8n $(n8n --version), yt-dlp $(yt-dlp --version)"'
+      - name: With the Suprsonic node
+        run: sh youtube/test.sh with-the-suprsonic-node.json n8nio/n8n:latest
       - name: With an API
         run: sh youtube/test.sh with-an-api.json n8nio/n8n:latest
       - name: With yt-dlp beside n8n, no key
