@@ -13,6 +13,14 @@ Production-ready, importable **n8n JSON workflow templates** powered by a single
 
 With the [`n8n-nodes-suprsonic`](https://www.npmjs.com/package/n8n-nodes-suprsonic) node from version 0.2.0 on, one step downloads the video and puts the file on the item: [save a video to Google Drive](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-google-drive.json), or [every new video of a YouTube channel](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-google-drive.json).
 
+## A YouTube video in n8n, four ways
+Each workflow in [`youtube/`](youtube) runs in today's n8n in [our test](.github/workflows/youtube.yml). What arrived on a cloud server, and when to take which: [yt-dlp in n8n: Download a YouTube Video](https://suprsonic.ai/articles/n8n-yt-dlp-download-youtube-video).
+
+- `youtube/with-the-suprsonic-node.json`: one step, on n8n Cloud and self-hosted.
+- `youtube/with-an-api.json`: the same with n8n's own HTTP Request nodes.
+- `youtube/with-yt-dlp-beside-n8n.json` and `youtube/compose.yaml`: yt-dlp in a container beside your n8n.
+- `youtube/with-yt-dlp-inside-n8n.json` and `youtube/Dockerfile`: yt-dlp inside your own n8n, for an n8n at home.
+
 ## Quick Start
 1. Create an API key (25 free credits on email verification, no card required; then [$9 Starter Pack for 500 credits valid for 12 months](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=n8n&utm_medium=workflows&utm_campaign=readme)) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=workflows&utm_campaign=readme).
 2. In n8n, create a Header Auth credential (`Authorization: Bearer YOUR_SUPRSONIC_API_KEY`).
