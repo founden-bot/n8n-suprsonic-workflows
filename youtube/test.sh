@@ -17,7 +17,8 @@ import re, sys
 text = open(sys.argv[1], errors="replace").read()
 sizes = re.findall(r'"fileSize":\s*"([^"]+)"', text)
 types = re.findall(r'"mimeType":\s*"([^"]+)"', text)
-why = re.findall(r"Sign in to confirm[^\"\\]{0,20}|This content isn.t available|[A-Z]\w*Error[^\n\"]{0,160}|Unrecognized node[^\n\"]{0,80}|refused_by_site", text)
+said = "\n".join(l for l in text.splitlines() if "igration" not in l)
+why = re.findall(r"Sign in to confirm[^\"\\]{0,20}|This content isn.t available|Unrecognized node[^\n\"]{0,80}|refused_by_site", said)
 print("arrived" if sizes else "refused", sys.argv[2], sizes[-1:], types[-1:], [] if sizes else why[:3])
-if not sizes and not why: print(text[-1500:])
+if not sizes and not why: print(said[-1800:])
 PY
