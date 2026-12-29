@@ -19,8 +19,8 @@ In `03`, paste your API key into the two HTTP modules (Make's own "Make an API c
 1. Create a free API key at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=make-blueprints) (25 free credits on email confirmation, no card required).
 2. In Make.com: **Scenarios > Create a new scenario > More (...) > Import Blueprint** and upload any JSON file above.
 3. Add your Suprsonic connection once with your `omk_` key.
-4. For recurring Make schedules, buy a one-time non-expiring credit pack with no subscription:
-   - **Starter Pack ($9 once)**: 500 non-expiring credits -> [suprsonic.ai/get-api-key?buy_pack=starter_500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=make-blueprints)
+4. For recurring Make schedules, buy a one-time prepaid credit pack with no subscription:
+   - **Starter Pack ($9 once)**: 500 credits valid for 12 months -> [suprsonic.ai/get-api-key?buy_pack=starter_500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=make-blueprints)
    - **Builder Pack ($25) & Pro Plan ($29/mo)**: [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=github&utm_medium=make-blueprints)
 
 ## Full Playbooks & Ecosystems

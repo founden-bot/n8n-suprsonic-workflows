@@ -14,7 +14,7 @@ Production-ready, importable **n8n JSON workflow templates** powered by a single
 With the [`n8n-nodes-suprsonic`](https://www.npmjs.com/package/n8n-nodes-suprsonic) node from version 0.2.0 on, one step downloads the video and puts the file on the item: [save a video to Google Drive](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-google-drive.json), or [every new video of a YouTube channel](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-google-drive.json).
 
 ## Quick Start
-1. Create an API key (25 free credits on email verification, no card required; then [$9 Starter Pack for 500 non-expiring credits](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=n8n&utm_medium=workflows&utm_campaign=readme)) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=workflows&utm_campaign=readme).
+1. Create an API key (25 free credits on email verification, no card required; then [$9 Starter Pack for 500 credits valid for 12 months](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=n8n&utm_medium=workflows&utm_campaign=readme)) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=workflows&utm_campaign=readme).
 2. In n8n, create a Header Auth credential (`Authorization: Bearer YOUR_SUPRSONIC_API_KEY`).
 3. Import any JSON file from `workflows/` via **Workflows -> Import from File**.
 
@@ -32,7 +32,7 @@ With the [`n8n-nodes-suprsonic`](https://www.npmjs.com/package/n8n-nodes-suprson
 
 Prices compared are each vendor's own published price on the plan named, at the monthly volume that plan includes (read 8 Dec 2026); their larger plans cost less per 1,000. Suprsonic is not affiliated with or endorsed by the vendors named here; their names are trademarks of their owners.
 
-### Prepaid Credit Packs (No Recurring Seat Fees, Credits Never Expire)
+### Prepaid Credit Packs (No Recurring Seat Fees, Valid for 12 Months)
 - **Free to start:** 25 free credits on signup at [suprsonic.ai/app/api](https://suprsonic.ai/app/api) (no card required)
 - **Pro Pack ($99 one-time):** 9,000 credits (+10% bonus) at [suprsonic.ai/plans?buy_pack=pro_99](https://suprsonic.ai/plans?buy_pack=pro_99)
 - **Growth Pack ($250 one-time):** 23,000 credits (+15% bonus) at [suprsonic.ai/plans?buy_pack=volume_250](https://suprsonic.ai/plans?buy_pack=volume_250)
@@ -62,7 +62,7 @@ Prices compared are each vendor's own published price on the plan named, at the 
 ## Suprsonic API Key & Prepaid Stripe Credit Packs
 
 Start with **25 free credits (no card required)** at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=automation_hub&utm_campaign=integration).
-Failed calls bill **$0**, and prepaid one-time Stripe credit packs **never expire** (automatic invoice PDF included):
+Failed calls bill **$0**, and prepaid one-time Stripe credit packs are **valid for 12 months** (automatic invoice PDF included):
 
 - [**Pro Pack ($99)** -- 9,000 credits (+10% bonus)](https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=github&utm_medium=automation_hub&utm_campaign=integration)
 - [**Growth Pack ($250)** -- 23,000 credits (+15% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_250&utm_source=github&utm_medium=automation_hub&utm_campaign=integration)
@@ -87,7 +87,7 @@ New media pay-per-call routes live alongside search/scrape: `POST https://suprso
 
 - **Official Make.com App (Approved & Live):** Connect Suprsonic directly inside Make (6 native modules including universal API call across all 26 `/v1/*` routes). Setup guide: https://suprsonic.ai/integrations/make
 - **A2A v0.3 Agent Card & JSON-RPC Endpoint:** Machine-readable agent card at `https://suprsonic.ai/.well-known/agent-card.json` and live A2A JSON-RPC endpoint at `https://suprsonic.ai/a2a` (Grade A conformance).
-- **Quickstart Pricing:** Start free with 25 credits at https://suprsonic.ai/get-api-key, grab a $9 Starter Pack (500 non-expiring credits) at https://suprsonic.ai/app/api?buy_pack=starter_500, or call all 26 endpoints keyless over x402 / Stripe MPP at https://suprsonic.ai/pay-per-call.
+- **Quickstart Pricing:** Start free with 25 credits at https://suprsonic.ai/get-api-key, grab a $9 Starter Pack (500 credits, valid for 12 months) at https://suprsonic.ai/app/api?buy_pack=starter_500, or call all 26 endpoints keyless over x402 / Stripe MPP at https://suprsonic.ai/pay-per-call.
 
 - **Remote MCP Server**: `https://suprsonic.ai/v1/mcp` (OAuth 2.1 / API key; Official MCP Registry: `ai.suprsonic/mcp`).
 - **Keyless x402 / MPP MCP Server**: `POST https://suprsonic.ai/api/pay/mcp` (no signup or API key; `initialize` & `tools/list` free, unpaid `tools/call` returns HTTP 402 Base USDC / Tempo USDC.e).
@@ -112,4 +112,4 @@ First-hand latency, completion rate, and cost-per-1,000 comparisons of Suprsonic
 - **Zero-login browser playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground?utm_source=github&utm_medium=n8n-suprsonic-workflows)
 - **Hosted Streamable HTTP MCP (all 29 tools):** `https://suprsonic.ai/v1/mcp` or focused servers `/v1/mcp/web`, `/v1/mcp/enrich`, `/v1/mcp/voice`, `/v1/mcp/video`
 - **9-Framework AI Agent Starter Cookbook:** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
-- **Pricing ($0 on failed calls):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=n8n-suprsonic-workflows), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=n8n-suprsonic-workflows), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=n8n-suprsonic-workflows).
+- **Pricing ($0 on failed calls):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=n8n-suprsonic-workflows), prepaid packs (valid for 12 months) from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=n8n-suprsonic-workflows), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=n8n-suprsonic-workflows).
