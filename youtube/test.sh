@@ -1,0 +1,23 @@
+#!/bin/sh
+# test.sh <workflow file> <image>: imports the workflow and its credentials into a fresh n8n and runs it once.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd); mkdir -p "$here/.run"; chmod 777 "$here/.run"
+python3 - "$here/.run/credentials.json" <<'PY'
+import json, os, sys
+key, token = os.environ.get("SUPRSONIC_API_KEY", ""), "choose-a-password"
+one = lambda id, name, value: {"id": id, "name": name, "type": "httpHeaderAuth", "data": {"name": "Authorization", "value": f"Bearer {value}"}}
+json.dump([one("suprsonicKey0001", "Suprsonic API key", key), one("ownServerToken01", "yt-dlp-api token", token)], open(sys.argv[1], "w"))
+PY
+id=$(python3 -c "import json, sys; print(json.load(open(sys.argv[1]))['id'])" "$here/$1")
+docker run --rm --network youtube -v "$here:/w:ro" -e NODES_EXCLUDE='[]' --entrypoint sh "$2" -c "
+  n8n import:credentials --input=/w/.run/credentials.json && n8n import:workflow --input=/w/$1 && n8n execute --id=$id --rawOutput" > "$here/.run/out.txt" 2>&1 || true
+rm -f "$here/.run/credentials.json"
+python3 - "$here/.run/out.txt" "$1" <<'PY'
+import re, sys
+text = open(sys.argv[1], errors="replace").read()
+sizes = re.findall(r'"fileSize":\s*"([^"]+)"', text)
+types = re.findall(r'"mimeType":\s*"([^"]+)"', text)
+why = re.findall(r"Sign in to confirm[^\"\\]{0,20}|This content isn.t available|[A-Z]\w*Error[^\n\"]{0,160}|Unrecognized node[^\n\"]{0,80}|refused_by_site", text)
+print("arrived" if sizes else "refused", sys.argv[2], sizes[-1:], types[-1:], [] if sizes else why[:3])
+if not sizes and not why: print(text[-1500:])
+PY

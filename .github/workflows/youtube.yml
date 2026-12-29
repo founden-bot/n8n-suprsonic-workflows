@@ -1,0 +1,38 @@
+name: YouTube in n8n, three ways
+
+# By hand. Each workflow of youtube/ in a fresh n8n of today, on a cloud machine.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPRSONIC_API_KEY: ${{ secrets.SUPRSONIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          docker network create youtube
+          docker build -q -t n8n-with-yt-dlp youtube
+          docker run --rm --entrypoint sh n8n-with-yt-dlp -c 'echo "n8n $(n8n --version), yt-dlp $(yt-dlp --version)"'
+      - name: With an API
+        run: sh youtube/test.sh with-an-api.json n8nio/n8n:latest
+      - name: With yt-dlp beside n8n, no key
+        run: |
+          docker run -d --name yt-dlp-api --network youtube -e API_TOKEN=choose-a-password suprsonicai/yt-dlp-api; sleep 15
+          sh youtube/test.sh with-yt-dlp-beside-n8n.json n8nio/n8n:latest; docker rm -f yt-dlp-api
+      - name: With yt-dlp beside n8n, with a key
+        run: |
+          docker run -d --name yt-dlp-api --network youtube -e API_TOKEN=choose-a-password -e SUPRSONIC_API_KEY suprsonicai/yt-dlp-api; sleep 15
+          sh youtube/test.sh with-yt-dlp-beside-n8n.json n8nio/n8n:latest; docker rm -f yt-dlp-api
+      - name: With yt-dlp inside n8n
+        run: sh youtube/test.sh with-yt-dlp-inside-n8n.json n8n-with-yt-dlp
+      - name: With yt-dlp inside n8n, a site that does not refuse
+        run: |
+          sed -i 's#https://www.youtube.com/watch?v=jNQXAC9IVRw#https://www.tiktok.com/@scout2015/video/6718335390845095173#' youtube/with-yt-dlp-inside-n8n.json
+          sh youtube/test.sh with-yt-dlp-inside-n8n.json n8n-with-yt-dlp

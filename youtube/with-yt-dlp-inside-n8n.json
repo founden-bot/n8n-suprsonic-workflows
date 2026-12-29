@@ -1,0 +1,105 @@
+{
+  "id": "ytExecCommand001",
+  "name": "YouTube video to a file, with yt-dlp inside n8n",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "start",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "link",
+              "name": "link",
+              "value": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "which",
+      "name": "Which video",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "command": "=yt-dlp --js-runtimes node -f b -o \"/home/node/.n8n-files/%(id)s.%(ext)s\" --no-simulate --print after_move:filepath \"{{ $json.link }}\""
+      },
+      "id": "run",
+      "name": "Run yt-dlp",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fileSelector": "={{ $json.stdout.trim() }}",
+        "options": {}
+      },
+      "id": "file",
+      "name": "Read the file",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Which video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which video": {
+      "main": [
+        [
+          {
+            "node": "Run yt-dlp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run yt-dlp": {
+      "main": [
+        [
+          {
+            "node": "Read the file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

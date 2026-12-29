@@ -1,0 +1,18 @@
+# n8n with a yt-dlp API beside it. In a workflow, ask http://yt-dlp-api:8000/download (with-yt-dlp-beside-n8n.json).
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports: ["5678:5678"]
+    volumes: ["n8n:/home/node/.n8n"]
+
+  yt-dlp-api:
+    image: suprsonicai/yt-dlp-api
+    restart: unless-stopped
+    environment:
+      API_TOKEN: choose-a-password
+      # For the videos YouTube refuses to a server: https://suprsonic.ai/get-api-key (25 free credits)
+      SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY:-}
+
+volumes:
+  n8n:
