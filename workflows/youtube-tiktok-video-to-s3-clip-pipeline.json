@@ -1,0 +1,67 @@
+{
+  "name": "Suprsonic Video Download, Clipping (50 Clips / 3 Credits) & Direct S3/R2 Upload",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "suprsonic-video-pipeline",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/video/download",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SUPRSONIC_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.body.url, quality: $json.body.quality || '720', format: $json.body.format || 'mp4', ...( $json.body.start_seconds !== undefined ? { start_seconds: Number($json.body.start_seconds), end_seconds: Number($json.body.end_seconds) } : {} ), ...( $json.body.upload_url ? { upload_url: $json.body.upload_url } : {} ), ...( $json.body.webhook_url ? { webhook_url: $json.body.webhook_url } : {} ) }) }}"
+      },
+      "id": "suprsonic-video-download",
+      "name": "Suprsonic Video Download / Clip / S3 PUT",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Video Download / Clip / S3 PUT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
