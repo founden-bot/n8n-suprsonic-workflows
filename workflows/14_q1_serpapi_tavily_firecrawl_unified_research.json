@@ -1,0 +1,118 @@
+{
+  "name": "Suprsonic Q1 2027: Unified SerpAPI + Tavily + Firecrawl Drop-In Research Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "q",
+              "name": "query",
+              "value": "best B2B video API pricing 2027",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "input",
+      "name": "Set Research Query",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        420,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/tavily/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $json.query, max_results: 5, include_answer: true }) }}"
+      },
+      "id": "tavily",
+      "name": "Suprsonic Tavily Drop-In Search ($3/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/firecrawl/v1/scrape",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.results?.[0]?.url || 'https://suprsonic.ai/plans', formats: ['markdown'] }) }}"
+      },
+      "id": "firecrawl",
+      "name": "Suprsonic Firecrawl Drop-In Markdown Scrape ($1.50/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Set Research Query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Research Query": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Tavily Drop-In Search ($3/1k)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suprsonic Tavily Drop-In Search ($3/1k)": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Firecrawl Drop-In Markdown Scrape ($1.50/1k)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "notes": "Uses Suprsonic drop-in Tavily and Firecrawl routes on one API key (also supported natively via n8n-nodes-suprsonic v0.3.4 and Python suprsonic==0.3.27). Get 25 free credits at https://suprsonic.ai/get-api-key."
+  }
+}
