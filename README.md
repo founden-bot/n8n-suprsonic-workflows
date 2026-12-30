@@ -8,8 +8,16 @@ Production-ready, importable **n8n JSON workflow templates** powered by a single
 3. `workflows/03_voice_caller_enrichment.json` - Inbound webhook caller domain lookup -> company enrichment -> TTS spoken briefing.
 4. `workflows/04_ai_agent_mcp_tools.json` - n8n AI Agent node wired to Suprsonic remote MCP (`https://suprsonic.ai/v1/mcp`, Streamable HTTP). Attach your chat model to the agent.
 5. `workflows/05_video_download_transcribe_subtitles.json` - YouTube/TikTok/Facebook video audio extraction (`/v1/video/download`, waits for long videos) -> timed SRT subtitles (`/v1/subtitles/generate`).
-6. `workflows/06_video_ad_creative_breakdown.json` - Competitor TikTok/Instagram Reels/YouTube/Facebook video ad URL -> structured hook, script, CTA, pacing & scene-by-scene storyboard (`n8n-nodes-suprsonic` 0.3.2 `Break Down Video Ad`).
-7. `workflows/07_video_clip_cutter_and_subtitles.json` - Frame-accurate MP4 video clip cutting (`start_seconds`/`end_seconds`, up to 180s) + timed SRT subtitles in parallel (`n8n-nodes-suprsonic` 0.3.2).
+6. `workflows/06_video_ad_creative_breakdown.json` - Competitor TikTok/Instagram Reels/YouTube/Facebook video ad URL -> structured hook, script, CTA, pacing & scene-by-scene storyboard (`n8n-nodes-suprsonic` 0.3.4 `Break Down Video Ad`).
+7. `workflows/07_video_clip_cutter_and_subtitles.json` - Frame-accurate MP4 video clip cutting (`start_seconds`/`end_seconds`, up to 180s) + timed SRT subtitles in parallel (`n8n-nodes-suprsonic` 0.3.4).
+8. `workflows/08_invoice_pdf_ocr_to_sheet.json` - Parse PDF/image invoices into structured line items.
+9. `workflows/09_background_removal_ecommerce_batch.json` - Batch product background removal.
+10. `workflows/10_b2b_people_and_company_enrichment_crm.json` - B2B people and company enrichment into CRM.
+11. `workflows/11_deep_research_digest_slack.json` - Deep web research digest to Slack.
+12. `workflows/12_domain_availability_brand_monitor.json` - Domain availability and brand monitor.
+13. `workflows/13_q1_voice_podcast_narrator_tts_and_captions.json` - YouTube/podcast URL -> Whisper transcription with speaker diarization + 15-second highlight clip + Voice TTS narration on one Suprsonic API key (`n8n-nodes-suprsonic` v0.3.4).
+14. `workflows/14_q1_serpapi_tavily_firecrawl_unified_research.json` - Unified Tavily search ($3/1k) + Firecrawl Markdown scrape ($1.50/1k) drop-in pipeline on one Suprsonic API key (pairs with Python `suprsonic==0.3.27`).
+15. `workflows/youtube-tiktok-video-to-s3-clip-pipeline.json` - Direct YouTube/TikTok download and clip pipeline to S3/R2 without filling n8n worker disk.
 
 With the [`n8n-nodes-suprsonic`](https://www.npmjs.com/package/n8n-nodes-suprsonic) node from version 0.2.0 on, one step downloads the video and puts the file on the item: [save a video to Google Drive](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/video-to-google-drive.json), or [every new video of a YouTube channel](https://github.com/founden-bot/n8n-nodes-suprsonic/blob/main/examples/new-channel-videos-to-google-drive.json).
 
