@@ -1,0 +1,148 @@
+{
+  "name": "Suprsonic Q1 2027: Video/Podcast to Timed Captions, Voice Narration (TTS) & Clip",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "url",
+              "name": "video_url",
+              "value": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+              "type": "string"
+            },
+            {
+              "id": "voice",
+              "name": "voice_id",
+              "value": "Rachel",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "input",
+      "name": "Set Video URL & Voice",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        420,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/transcribe",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.video_url, timestamps: true, diarize: true }) }}"
+      },
+      "id": "transcribe",
+      "name": "Suprsonic Transcribe (Whisper + Diarization)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/video/download",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $('Set Video URL & Voice').item.json.video_url, format: 'mp4', start_seconds: 0, end_seconds: 15 }) }}"
+      },
+      "id": "clip",
+      "name": "Suprsonic Cut 15s Highlight Clip",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://suprsonic.ai/v1/tts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: ($json.data?.text || 'Summary ready').slice(0, 600), voice: $('Set Video URL & Voice').item.json.voice_id }) }}"
+      },
+      "id": "tts",
+      "name": "Suprsonic Voice Narration (TTS)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Set Video URL & Voice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Video URL & Voice": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Transcribe (Whisper + Diarization)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Suprsonic Cut 15s Highlight Clip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suprsonic Transcribe (Whisper + Diarization)": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic Voice Narration (TTS)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "notes": "Runs on n8n Cloud or self-hosted n8n using one Suprsonic API key (25 free credits at https://suprsonic.ai/get-api-key). Also available as native nodes in verified n8n-nodes-suprsonic v0.3.4."
+  }
+}
