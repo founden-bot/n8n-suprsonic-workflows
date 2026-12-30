@@ -121,3 +121,11 @@ First-hand latency, completion rate, and cost-per-1,000 comparisons of Suprsonic
 - **Hosted Streamable HTTP MCP (all 29 tools):** `https://suprsonic.ai/v1/mcp` or focused servers `/v1/mcp/web`, `/v1/mcp/enrich`, `/v1/mcp/voice`, `/v1/mcp/video`
 - **9-Framework AI Agent Starter Cookbook:** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
 - **Pricing ($0 on failed calls):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=n8n-suprsonic-workflows), prepaid packs (valid for 12 months) from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=n8n-suprsonic-workflows), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=n8n-suprsonic-workflows).
+
+## Video Download, Frame-Accurate Clipping (50 Clips / 3 Credits) & Direct S3/R2 Upload
+
+Import [`workflows/youtube-tiktok-video-to-s3-clip-pipeline.json`](workflows/youtube-tiktok-video-to-s3-clip-pipeline.json) into n8n Cloud or self-hosted n8n to download public YouTube, TikTok, Instagram Reels, Facebook, or X videos as MP4/MP3/M4A without cloud IP bot blocks:
+
+- Pass optional `start_seconds` and `end_seconds` (up to 180s) for frame-accurate clips (**up to 50 clips from one video in 24h cost 3 credits once**).
+- Pass optional `upload_url` (any S3, Cloudflare R2, GCS, or Backblaze B2 presigned PUT URL) so finished media lands straight in your bucket with zero n8n disk or egress.
+- Start with **25 free credits** (no card): [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=github&utm_campaign=video-s3-clip). Prepaid packs (valid 12 months): [$9 Starter Pack (500 cr)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=n8n&utm_medium=github&utm_campaign=video-s3-clip), [$25 Builder Pack (2,000 cr)](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=n8n&utm_medium=github&utm_campaign=video-s3-clip), or [Pro $29/mo (2,000 cr/mo, 7-day trial)](https://suprsonic.ai/plans?plan=pro&utm_source=n8n&utm_medium=github&utm_campaign=video-s3-clip).
