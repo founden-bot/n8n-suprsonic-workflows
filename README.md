@@ -2,6 +2,21 @@
 
 Production-ready, importable **n8n JSON workflow templates** powered by a single `SUPRSONIC_API_KEY` (and compatible with the approved **n8n Verified Community Node** [`n8n-nodes-suprsonic`](https://www.npmjs.com/package/n8n-nodes-suprsonic) (n8n Cloud + self-hosted) or standard n8n HTTP Request nodes).
 
+## Export existing captions in a batch
+
+Paste TikTok post links and YouTube video links to download a ZIP of timed SRT files. Each recording gets a row in `index.json`. Check it for the original language, whether the captions were automatic, the filename or the reason a file is missing. This workflow reads the available caption track without downloading the audio or starting transcription.
+
+**[Download the workflow JSON](https://raw.githubusercontent.com/founden-bot/n8n-suprsonic-workflows/main/workflows/batch-video-subtitles.json)** or copy its address into **Import from URL** in n8n.
+
+1. An instance owner or admin can [install the verified Suprsonic node](https://docs.n8n.io/integrations/community-nodes/installation-and-management/install-verified-community-nodes). Tested on self-hosted n8n 2.50.23 with `n8n-nodes-suprsonic` 0.3.4.
+2. In **Read existing captions**, create a Suprsonic API credential with [your key](https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=workflow&utm_campaign=caption_zip). Keep the key in n8n credentials.
+3. In **Paste recording links**, enter public recordings you have permission to use, one per line or separated by commas. Use full TikTok post links. For YouTube, use a watch, youtu.be, Shorts, live or embed link. The workflow rejects unsupported links and batches over `credit_limit` before making requests. The example limit is 10 credits per run.
+4. Execute manually and download the binary file from **Download subtitle ZIP**. Review the words, especially on automatic tracks. If a platform withheld a track or another request failed, inspect the caption node and rerun just the URLs in `retry.txt`. The file appears only when requests fail. A recording without captions or with invalid timing or text is listed in the index.
+
+**Example run.** Four links included one duplicate. Two available tracks produced 43 and 6 subtitle cues. The third recording had no captions. The whole batch used two Suprsonic credits. Allow up to one credit per distinct recording per run. Repeating a successful lookup can use credits again.
+
+[View the workflow in the n8n editor](workflows/batch-video-subtitles.png)
+
 ## Included Workflows (Import Directly in n8n)
 1. `workflows/01_maps_lead_enrichment_verify.json` - Google Maps discovery -> fast site scrape -> Site-Intel tech stack -> Email verification.
 2. `workflows/02_competitor_serp_monitor.json` - Scheduled Google SERP tracking + markdown page extraction + structured diff webhook.
@@ -31,7 +46,7 @@ Each workflow in [`youtube/`](youtube) runs in today's n8n in [our test](.github
 
 ## Quick Start
 1. Create an API key (25 free credits on email verification, no card required; then [$9 Starter Pack for 500 credits valid for 12 months](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=n8n&utm_medium=workflows&utm_campaign=readme)) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=n8n&utm_medium=workflows&utm_campaign=readme).
-2. In n8n, create a Header Auth credential (`Authorization: Bearer YOUR_SUPRSONIC_API_KEY`).
+2. For HTTP Request workflows, create a Header Auth credential (`Authorization: Bearer YOUR_SUPRSONIC_API_KEY`).
 3. Import any JSON file from `workflows/` via **Workflows -> Import from File**.
 
 ## Cost Comparison: 1 Suprsonic Key vs 7 Separate Vendors
